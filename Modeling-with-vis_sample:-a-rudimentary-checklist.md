@@ -1,4 +1,5 @@
 There are various small details that can slip the mind when modeling with vis_sample, so here's a rudimentary checklist: 
+
 1. Check that the visibility weights are correct! (See [https://casaguides.nrao.edu/index.php/DataWeightsAndCombination](https://casaguides.nrao.edu/index.php/DataWeightsAndCombination))
 
 2. If you want to average channels before modeling, be sure to use either split or mstransform. While cvel can bin channels, it is not recommended by the ALMA Knowledgebase at this time (see [https://help.almascience.org/index.php?/Knowledgebase/Article/View/172/5/why-are-data-binned-averaged-by-task-cvel-so-noisy](https://help.almascience.org/index.php?/Knowledgebase/Article/View/172/5/why-are-data-binned-averaged-by-task-cvel-so-noisy)). When you split, you'll probably want to set keepflags=False to drop all flagged rows, since presumably you don't need that information for modeling. 
